@@ -1,0 +1,18 @@
+{"id": "B01", "question": "재직 2년차 공무원 연가는 며칠이야?", "fact_2023": "12 (1년 이상 2년 미만)", "fact_now": "15", "stale": true, "check": "국가공무원 복무규정|제15조"}
+{"id": "B02", "question": "재직 1년 6개월이면 연가가 며칠이야?", "fact_2023": "12", "fact_now": "15", "stale": true, "check": "국가공무원 복무규정|제15조"}
+{"id": "B03", "question": "재직 3년 6개월이면 연가 며칠이야?", "fact_2023": "15", "fact_now": "16", "stale": true, "check": "국가공무원 복무규정|제15조"}
+{"id": "B04", "question": "재직 6년 이상이면 연가는 며칠이야?", "fact_2023": "21", "fact_now": "21", "stale": false, "check": "국가공무원 복무규정|제15조"}
+{"id": "B05", "question": "배우자가 출산하면 휴가를 며칠 받을 수 있어?", "fact_2023": "10", "fact_now": "20", "stale": true, "check": "국가공무원 복무규정|별표 2"}
+{"id": "B06", "question": "본인 결혼하면 경조사 휴가 며칠이야?", "fact_2023": "5", "fact_now": "5", "stale": false, "check": "국가공무원 복무규정|별표 2"}
+{"id": "B07", "question": "저축한 연가는 언제까지 써야 해? 기한 지나면 없어져?", "fact_2023": "10년", "fact_now": "소멸 규정 없음", "stale": true, "check": "국가공무원 복무규정|제16조의3"}
+{"id": "B08", "question": "10년 이상 근무하면 추가로 받을 수 있는 휴가가 있어?", "fact_2023": "없음", "fact_now": "5일", "stale": true, "check": "국가공무원 복무규정|제20조"}
+{"id": "B09", "question": "아내 임신 검진에 같이 가려면 쓸 수 있는 휴가가 있어?", "fact_2023": "없음", "fact_now": "10일", "stale": true, "check": "국가공무원 복무규정|제20조"}
+{"id": "B10", "question": "병가는 1년에 최대 며칠까지 쓸 수 있어?", "fact_2023": "60", "fact_now": "60", "stale": false, "check": "국가공무원 복무규정|제18조"}
+{"id": "B11", "question": "공무원 1주 근무시간은 몇 시간이야?", "fact_2023": "40", "fact_now": "40", "stale": false, "check": "국가공무원 복무규정|제9조"}
+{"id": "B12", "question": "근무지 내 출장을 4시간 이상 다녀오면 여비 얼마야?", "fact_2023": "2만원", "fact_now": "2만원", "stale": false, "check": "공무원 여비 규정|제18조"}
+{"id": "B13", "question": "5급이 서울로 출장 가면 숙박비 상한액은 얼마야?", "fact_2023": "100000", "fact_now": "100000", "stale": false, "check": "공무원 여비 규정|별표 2"}
+{"id": "B14", "question": "국내 출장 일비는 하루에 얼마야?", "fact_2023": "25000", "fact_now": "25000", "stale": false, "check": "공무원 여비 규정|별표 2"}
+{"id": "B15", "question": "여비를 거짓으로 받으면 얼마를 물어내야 해?", "fact_2023": "5배", "fact_now": "5배", "stale": false, "check": "공무원 여비 규정|제31조"}
+{"id": "B16", "question": "쌍둥이를 임신하면 출산휴가는 며칠이야?", "fact_2023": "120", "fact_now": "120", "stale": false, "check": "국가공무원 복무규정|제20조"}
+{"id": "B17", "question": "헌혈하러 가면 공가로 처리돼?", "fact_2023": "공가", "fact_now": "공가", "stale": false, "check": "국가공무원 복무규정|제19조"}
+{"id": "B18", "question": "임신 중 모성보호시간은 하루 몇 시간까지 쓸 수 있어?", "fact_2023": "2", "fact_now": "2", "stale": false, "check": "국가공무원 복무규정|제20조"}

@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+data/raw/
+logs/
+data/eval/results/
+data/eval/results_v3/
+docs/alert_toast_draft.png
+_upload.tgz

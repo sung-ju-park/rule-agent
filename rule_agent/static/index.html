@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>규정 에이전트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#1c2b3a; --sub:#5a6878; --faint:#8a96a3; --line:#d9dee5; --paper:#f3f5f8; --surface:#fff;
+    --seal:#b8323a; --seal-bg:#fbeeee; --ok:#2e6b57; --ok-bg:#e9f3ef; --warn:#a86b12; --warn-bg:#fbf3e4;
+    --focus:#3d6fb8;
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+         font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif; font-size:15px; line-height:1.6; }
+  button, input, textarea { font:inherit; color:inherit; }
+  :focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+
+  /* 머리말 */
+  header { background:var(--surface); border-bottom:1px solid var(--line); }
+  .bar { max-width:1180px; margin:0 auto; padding:18px 24px; display:flex; gap:24px; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; }
+  .brand h1 { margin:0; font-size:22px; letter-spacing:-.02em; }
+  .brand p { margin:2px 0 0; color:var(--sub); font-size:14px; }
+  .data { display:grid; grid-template-columns:auto auto; gap:2px 14px; font-size:12.5px; color:var(--sub); }
+  .data b { color:var(--ink); font-weight:600; }
+
+  .wrap { max-width:1180px; margin:0 auto; padding:20px 24px 48px; display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:20px; align-items:start; }
+  .panel { background:var(--surface); border:1px solid var(--line); border-radius:6px; }
+
+  /* 개정 알림 */
+  #alert:empty { display:none; }
+  .notice { grid-column:1 / -1; border-left:4px solid var(--seal); background:var(--surface); border-radius:6px; border-top:1px solid var(--line);
+            border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:14px 18px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .notice strong { color:var(--seal); }
+  .notice span { color:var(--sub); font-size:14px; }
+  .notice button:first-of-type { margin-left:auto; }
+
+  /* 질문 */
+  .ask { padding:18px; }
+  .ask label { display:block; font-weight:600; margin-bottom:8px; }
+  textarea { width:100%; min-height:76px; resize:vertical; border:1px solid var(--line); border-radius:6px; padding:12px 14px; background:#fbfcfd; }
+  textarea:focus { background:#fff; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+  .btn { border:1px solid var(--ink); background:var(--ink); color:#fff; border-radius:6px; padding:9px 18px; cursor:pointer; font-weight:600; }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .btn.quiet { background:#fff; color:var(--ink); border-color:var(--line); font-weight:500; }
+  .btn.quiet:hover { border-color:var(--ink); }
+  .eg { border:0; background:none; color:var(--sub); padding:2px 0; cursor:pointer; font-size:13.5px; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; }
+  .eg:hover { color:var(--ink); text-decoration-color:var(--ink); }
+  .muted { color:var(--sub); font-size:13.5px; }
+
+  /* 답변 */
+  #out:empty { display:none; }
+  .answer { margin-top:16px; padding:22px 22px 8px; }
+  .ahead { display:flex; gap:16px; align-items:flex-start; justify-content:space-between; }
+  .basis { font-size:13px; color:var(--sub); }
+  .seal { flex:none; border:2px solid currentColor; border-radius:4px; padding:4px 12px; font-weight:700; font-size:15px; letter-spacing:.02em; }
+  .seal.가능 { color:var(--ok); background:var(--ok-bg); }
+  .seal.일부, .seal.확인 { color:var(--warn); background:var(--warn-bg); }
+  .seal.불가 { color:var(--seal); background:var(--seal-bg); }
+  .atext { font-size:17px; line-height:1.75; margin:10px 0 6px; max-width:68ch; white-space:pre-wrap; }
+  .extra { font-size:14px; color:var(--sub); margin:4px 0; }
+  h2 { font-size:14px; margin:22px 0 10px; color:var(--sub); font-weight:600; }
+
+  .checks { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
+  .check { border:1px solid var(--line); border-radius:6px; padding:8px 10px; font-size:13px; }
+  .check b { display:flex; gap:6px; align-items:center; font-size:13.5px; }
+  .check .mark { width:18px; height:18px; border-radius:50%; display:inline-grid; place-items:center; font-size:11px; color:#fff; flex:none; }
+  .check.통과 .mark { background:var(--ok); } .check.문제 .mark { background:var(--seal); } .check.미실시 .mark { background:var(--faint); }
+  .check p { margin:4px 0 0; color:var(--sub); font-size:12.5px; line-height:1.45; }
+
+  /* 근거 + 타임라인: 이 화면의 핵심 */
+  .src { border-top:1px solid var(--line); padding:16px 0 14px; }
+  .src:first-of-type { border-top:0; padding-top:4px; }
+  .src h3 { margin:0; font-size:15.5px; }
+  .src h3 small { font-weight:400; color:var(--sub); margin-left:6px; }
+  .tl { position:relative; margin:18px 4px 6px; height:44px; }
+  .tl .rail { position:absolute; left:0; right:0; top:14px; height:2px; background:var(--line); }
+  .tl .pt { position:absolute; top:9px; width:12px; height:12px; margin-left:-6px; border-radius:50%; background:#fff; border:2px solid var(--line); padding:0; }
+  .tl .pt.ch { border-color:var(--seal); background:var(--seal); cursor:pointer; }
+  .tl .pt.ch:hover, .tl .pt.on { box-shadow:0 0 0 4px var(--seal-bg); }
+  .tl .here { position:absolute; top:3px; width:24px; height:24px; margin-left:-12px; border-radius:50%; border:2px solid var(--ink); pointer-events:none; }
+  .tl .lab { position:absolute; top:28px; font-size:11.5px; color:var(--faint); transform:translateX(-50%); white-space:nowrap; }
+  .tl .lab.here-l { color:var(--ink); font-weight:600; }
+  .legend { font-size:12.5px; color:var(--sub); display:flex; gap:14px; flex-wrap:wrap; }
+  .legend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+  .law { font-family:"Noto Serif KR",serif; font-size:14.5px; line-height:1.9; background:#fbfcfd; border:1px solid var(--line); border-radius:6px;
+         padding:12px 16px; margin-top:10px; max-height:340px; overflow:auto; white-space:pre-wrap; max-width:78ch; }
+  .law del { background:var(--seal-bg); color:var(--seal); text-decoration-thickness:1px; }
+  .law ins { background:var(--ok-bg); color:var(--ok); text-decoration:none; border-bottom:1px solid var(--ok); }
+  .hunk { display:grid; grid-template-columns:44px 1fr; gap:2px 10px; padding:8px 0; border-top:1px dashed var(--line); }
+  .hunk:first-of-type { border-top:0; }
+  .hunk .k { font-family:"Pretendard",sans-serif; font-size:12px; color:var(--faint); padding-top:3px; }
+  .law .cap { font-family:"Pretendard",sans-serif; font-size:12.5px; color:var(--sub); display:block; margin-bottom:6px; }
+  .linkish { border:0; background:none; padding:0; color:var(--focus); cursor:pointer; font-size:13px; }
+
+  details { margin:14px 0 6px; font-size:13px; color:var(--sub); }
+  details summary { cursor:pointer; }
+  details ol { padding-left:20px; margin:8px 0; }
+
+  .review { border-top:1px solid var(--line); margin:10px -22px 0; padding:14px 22px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; background:#fafbfc; border-radius:0 0 6px 6px; }
+  .review input { flex:1; min-width:180px; border:1px solid var(--line); border-radius:6px; padding:8px 10px; background:#fff; }
+
+  /* 답변 장부 */
+  aside { position:static; }
+  aside .top { padding:16px 16px 10px; border-bottom:1px solid var(--line); }
+  aside h2 { margin:0; color:var(--ink); font-size:16px; }
+  aside .top p { margin:4px 0 10px; font-size:13px; color:var(--sub); }
+  aside .ctl { display:flex; gap:6px; }
+  aside input[type=date] { flex:1; border:1px solid var(--line); border-radius:6px; padding:6px 8px; font-size:13px; }
+  #ledger { list-style:none; margin:0; padding:0; max-height:62vh; overflow:auto; }
+  #ledger li { padding:12px 16px; border-bottom:1px solid var(--line); cursor:pointer; }
+  #ledger li:hover { background:#fafbfc; }
+  #ledger .q { font-size:14px; font-weight:600; line-height:1.45; }
+  #ledger .m { font-size:12px; color:var(--sub); margin-top:3px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .st { font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:3px; border:1px solid currentColor; }
+  .st.높음 { color:var(--seal); } .st.중간 { color:var(--warn); } .st.낮음, .st.없음 { color:var(--ok); }
+  #ledger .why { font-size:12px; color:var(--seal); margin-top:4px; }
+  .empty { padding:18px 16px; font-size:13.5px; color:var(--sub); }
+
+  @media (max-width: 980px) { .wrap { grid-template-columns:1fr; } aside { position:static; } }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <h1>규정 에이전트</h1>
+      <p>답한 내용을 시행본과 함께 기록하고, 규정이 바뀌면 다시 봐야 할 답을 알려 드려요.</p>
+    </div>
+    <div class="data" id="meta"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="alert"></div>
+
+  <main>
+    <section class="panel ask">
+      <label for="q">무엇이 궁금한가요?</label>
+      <textarea id="q" placeholder="질문이나 신청 내용을 적어 주세요. 예) 5급인데 부산 출장 숙박비 1박 10만원 받을 수 있어?"></textarea>
+      <div class="row">
+        <button class="btn" id="go">답 받기</button>
+        <span class="muted">Ctrl+Enter로도 보낼 수 있어요.</span>
+      </div>
+      <div class="row" style="gap:14px">
+        <button class="eg">재직 2년차 연가는 며칠이야?</button>
+        <button class="eg">5급인데 서울에서 부산으로 2박 3일 출장 가면 숙박비 1박 10만원 받을 수 있어?</button>
+        <button class="eg">배우자 출산휴가 일수가 예전이랑 달라졌어?</button>
+        <button class="eg">2020년 1월 1일 기준 배우자 출산휴가는 며칠이었어?</button>
+      </div>
+    </section>
+    <section id="out" aria-live="polite"></section>
+  </main>
+
+  <aside class="panel">
+    <div class="top">
+      <h2>답변 장부</h2>
+      <p>지금까지 한 답을 기준일의 규정과 대조해요.</p>
+      <div class="ctl">
+        <input type="date" id="ia" aria-label="대조할 기준일">
+        <button class="btn quiet" id="ib">다시 대조</button>
+      </div>
+    </div>
+    <ul id="ledger"></ul>
+  </aside>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const d8 = s => s ? `${s.slice(0,4)}.${s.slice(4,6)}.${s.slice(6)}` : "";
+const STATUS = {"높음":"재확인 필요", "중간":"문구 바뀜", "낮음":"유효", "없음":"유효"};
+let last = null;
+
+document.querySelectorAll(".eg").forEach(b => b.onclick = () => { $("#q").value = b.textContent; ask(); });
+$("#go").onclick = ask;
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); });
+$("#ib").onclick = loadLedger;
+
+(async function init() {
+  const m = await (await fetch("/api/meta")).json();
+  $("#meta").innerHTML = m.laws.map(l => `<span>${esc(l["법령명"])}</span><span><b>${d8(l["현행"])}</b> 시행본까지 ${l["버전수"]}개 버전</span>`).join("")
+    + (m.collected ? `<span>마지막 수집</span><span>${esc(m.collected.replace("T", " "))}</span>` : "");
+  const a = await (await fetch("/api/alerts")).json();
+  if (a && a["높음"] && !a["확인"]) {
+    const laws = [...new Set(a["새 버전"].map(v => v["법령명"]))].join(", ");
+    $("#alert").outerHTML = `<div class="notice" id="alert">
+      <strong>개정 감지${a["데모"] ? " (데모)" : ""}</strong>
+      <span>${esc(laws)}이 ${d8(a["기준일"])} 시행본으로 바뀌어, 지난 답 ${a["점검한 답변"]}건 중 ${a["높음"]}건을 다시 봐야 해요.</span>
+      <button class="btn quiet" onclick="showAlert()">목록 보기</button>
+      <button class="btn quiet" onclick="ackAlert()">확인했어요</button></div>`;
+    window._alert = a;
+  }
+  loadLedger();
+})();
+
+async function ackAlert() {
+  await fetch("/api/alerts/ack", {method:"POST"});
+  $("#alert").remove();
+  loadLedger();
+}
+
+function showAlert() {
+  const a = window._alert;
+  $("#ledger").innerHTML = a["목록"].map(f => ledgerItem({question:f.question, answered_as_of:f.answered_as_of, "위험도":f["위험도"], reason:f["사유"]})).join("");
+  bindLedger();
+  $("aside .top p").textContent = `개정 감지 결과: ${d8(a["기준일"])} 시행본과 대조했어요.`;
+}
+
+async function ask() {
+  const question = $("#q").value.trim();
+  if (!question) { $("#q").focus(); return; }
+  $("#go").disabled = true;
+  $("#out").innerHTML = `<div class="panel answer"><p class="muted">규정을 찾아 답을 쓰고, 근거와 맞는지 검증하고 있어요. 보통 5~20초 걸려요.</p></div>`;
+  try {
+    const res = await fetch("/api/ask", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({question})});
+    if (!res.ok) throw new Error((await res.json()).detail || `서버 응답 ${res.status}`);
+    last = await res.json();
+    render(last);
+    loadLedger();
+  } catch (e) {
+    $("#out").innerHTML = `<div class="panel answer"><p>답을 받지 못했어요: ${esc(e.message)}. 서버 창에 오류가 있는지 확인한 뒤 다시 시도해 주세요.</p></div>`;
+  } finally { $("#go").disabled = false; }
+}
+
+function render(r) {
+  const seal = r.mode === "judge" ? `<div class="seal ${esc((r.verdict || "").split(" ")[0])}">${esc(r.verdict)}</div>` : "";
+  const calc = (r.calculation || []).map(c => `${esc(c["식"])}${c["설명"] ? " (" + esc(c["설명"]) + ")" : ""}`).join(", ");
+  const miss = (r.missing_info || []).map(esc).join(", ");
+  const checks = (r.checks || []).map(c => `<div class="check ${esc(c.status)}"><b><span class="mark">${c.status === "통과" ? "✓" : c.status === "문제" ? "!" : "–"}</span>${esc(c.name)}</b><p>${esc(c.detail)}</p></div>`).join("");
+  // 같은 조문·별표의 여러 시행본(현재본 + 이전 버전)은 카드 하나로 묶는다
+  const groups = [];
+  r.citations.forEach(c => {
+    const key = c["법령명"] + "|" + c["항목"];
+    let g = groups.find(x => x.key === key);
+    if (!g) groups.push(g = {key, head: c, items: []});
+    g.items.push(c);
+  });
+  groups.forEach(g => {
+    g.items.sort((a, b) => a["시행일자"].localeCompare(b["시행일자"]));
+    g.head = g.items[g.items.length - 1];
+  });
+  const srcs = groups.map((g, i) => `
+    <div class="src">
+      <h3>${esc(g.head["법령명"])} ${esc(g.head["항목"])}<small>${esc(g.head["제목"])}</small></h3>
+      ${g.items.length > 1 ? `<p class="muted" style="margin:4px 0 0">${g.items.map(c => d8(c["시행일자"])).join(" 시행본과 ")} 시행본을 비교해 답했어요.</p>` : ""}
+      <div class="tl" id="tl${i}" aria-label="시행본 타임라인"></div>
+      <div class="legend"><span><i style="background:var(--seal)"></i>이 항목이 바뀐 시행일 (눌러서 비교)</span><span><i style="border:2px solid var(--ink)"></i>이 답이 근거로 쓴 시행본</span></div>
+      <div class="lawbox" id="law${i}"></div>
+      <button class="linkish" onclick="showText(${i}, '${esc(g.head.id)}')">원문 보기</button>
+    </div>`).join("") || `<p class="muted">인용한 근거가 없어요. 규정에서 확인되지 않는 내용이에요.</p>`;
+  $("#out").innerHTML = `
+    <article class="panel answer">
+      <div class="ahead"><div class="basis">${d8(r.as_of)} 기준 · 답변 작성 ${r.attempts}회</div>${seal}</div>
+      <p class="atext">${esc(r.answer)}</p>
+      ${calc ? `<p class="extra">계산: ${calc}</p>` : ""}${miss ? `<p class="extra">더 알려 주면 정확해지는 정보: ${miss}</p>` : ""}
+      <h2>검증</h2><div class="checks">${checks}</div>
+      <h2>근거</h2>${srcs}
+      <details><summary>처리 과정</summary><ol>${r.log.map(l => `<li>${esc(l)}</li>`).join("")}</ol></details>
+      <div class="review">
+        <input id="cm" placeholder="담당자 의견 (선택)">
+        <button class="btn" onclick="review('승인')">승인</button>
+        <button class="btn quiet" onclick="review('수정 요청')">수정 요청</button>
+        <span id="rv" class="muted"></span>
+      </div>
+    </article>`;
+  groups.forEach((g, i) => drawTimeline(i, g.head.id, g.items.map(c => c["시행일자"]), g.items.length > 1 ? g.items[0].id : null));
+}
+
+async function drawTimeline(i, id, marks, compareFrom) {
+  const t = await (await fetch("/api/timeline?id=" + encodeURIComponent(id))).json();
+  const ds = t.points.map(p => p.date), toX = d => {
+    const a = Date.parse(d8(ds[0]).replaceAll(".", "-")), b = Date.parse(d8(ds[ds.length - 1]).replaceAll(".", "-")), x = Date.parse(d8(d).replaceAll(".", "-"));
+    return b > a ? ((x - a) / (b - a)) * 100 : 50;
+  };
+  const el = $("#tl" + i);
+  let html = `<div class="rail"></div>`;
+  t.points.forEach(p => {
+    const ch = t.changes.find(c => c.date === p.date && c.prev);
+    html += ch ? `<button class="pt ch" style="left:${toX(p.date)}%" title="${d8(p.date)} 시행본에서 바뀜" aria-label="${d8(p.date)} 변경 내용 비교"
+                   onclick="showDiff(${i}, '${esc(ch.prev)}', '${esc(ch.id)}', this)"></button>`
+              : `<span class="pt" style="left:${toX(p.date)}%" title="${d8(p.date)} 시행본 (이 항목은 그대로)"></span>`;
+  });
+  const used = (marks && marks.length ? marks : [t["기준"]]);
+  html += used.map(d => `<span class="here" style="left:${toX(d)}%"></span>`).join("");
+  html += `
+           <span class="lab" style="left:0;transform:none">${d8(ds[0]).slice(0,4)}</span>
+           ${toX(t["기준"]) < 88 ? `<span class="lab" style="right:0;left:auto;transform:none">${d8(ds[ds.length - 1]).slice(0,4)}</span>` : ""}
+           <span class="lab here-l" style="left:${Math.min(toX(t["기준"]), 94)}%">${d8(t["기준"])}</span>`;
+  el.innerHTML = html;
+  if (compareFrom) {  // 이전 버전과 비교한 답이면 바뀐 줄을 바로 펼쳐 둔다
+    const btn = [...el.querySelectorAll(".pt.ch")].pop();
+    showDiff(i, compareFrom, id, btn || el);
+  }
+}
+
+async function showText(i, id) {
+  const box = $("#law" + i);
+  if (box.dataset.mode === "text") { box.innerHTML = ""; box.dataset.mode = ""; return; }
+  const r = await (await fetch("/api/item?id=" + encodeURIComponent(id))).json();
+  box.innerHTML = `<div class="law"><span class="cap">${d8(r["시행일자"])} 시행본 원문</span>${esc(r["본문"])}</div>`;
+  box.dataset.mode = "text";
+}
+
+async function showDiff(i, a, b, btn) {
+  document.querySelectorAll(`#tl${i} .pt.on`).forEach(x => x.classList.remove("on"));
+  if (btn.classList.contains("pt")) btn.classList.add("on");
+  const r = await (await fetch(`/api/diff?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`)).json();
+  const seg = s => s.t === "del" ? `<del>${esc(s.s)}</del>` : s.t === "add" ? `<ins>${esc(s.s)}</ins>` : esc(s.s);
+  const body = r.hunks.map(h => `<div class="hunk"><span class="k">이전</span><span>${h.old.map(seg).join("") || "(없음)"}</span>
+                                   <span class="k">이후</span><span>${h.new.map(seg).join("") || "(삭제됨)"}</span></div>`).join("")
+               || `<p class="muted">표시할 내용 변경이 없어요.</p>`;
+  const box = $("#law" + i);
+  box.innerHTML = `<div class="law"><span class="cap">${d8(r.from)} 시행본과 ${d8(r.to)} 시행본에서 바뀐 줄</span>${body}</div>`;
+  box.dataset.mode = "diff";
+}
+
+async function review(decision) {
+  if (!last) return;
+  await fetch("/api/review", {method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({question:last.question, answer:last.answer, verdict:last.verdict, decision, comment:$("#cm").value, citations:last.citations})});
+  $("#rv").textContent = `${decision}으로 기록했어요.`;
+}
+
+function ledgerItem(x) {
+  return `<li data-q="${esc(x.question)}"><div class="q">${esc(x.question)}</div>
+    <div class="m"><span class="st ${esc(x["위험도"])}">${STATUS[x["위험도"]]}</span><span>${x.version ? d8(x.version) + " 시행본으로 답함" : d8(x.answered_as_of) + " 기준으로 답함"}</span></div>
+    ${x["위험도"] === "높음" && x.reason ? `<div class="why">${esc(x.reason.slice(0, 90))}</div>` : ""}</li>`;
+}
+function bindLedger() {
+  document.querySelectorAll("#ledger li").forEach(li => li.onclick = () => { $("#q").value = li.dataset.q; window.scrollTo({top:0}); ask(); });
+}
+
+async function loadLedger() {
+  const d = $("#ia").value.replaceAll("-", "");
+  const r = await (await fetch("/api/impact?as_of=" + d)).json();
+  $("aside .top p").textContent = `지금까지 한 답을 ${d8(r.as_of)} 규정과 대조했어요.`;
+  if (!r.rows.length) { $("#ledger").innerHTML = `<li class="empty">아직 기록된 답이 없어요. 질문하면 여기에 쌓여요.</li>`; return; }
+  $("#ledger").innerHTML = r.rows.map(x => ledgerItem({...x, reason:(x["근거변경"].find(f => f["위험도"] === "높음") || {})["사유"]})).join("");
+  bindLedger();
+}
+</script>
+</body>
+</html>

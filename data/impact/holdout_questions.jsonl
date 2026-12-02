@@ -1,0 +1,15 @@
+{"id": "T01", "question": "배우자가 출산하면 휴가를 며칠 받을 수 있어?", "fact_2023": "5", "fact_now": "10", "stale": true, "check": "국가공무원 복무규정|별표 2"}
+{"id": "T02", "question": "조부모가 돌아가시면 경조사 휴가 며칠이야?", "fact_2023": "2", "fact_now": "3", "stale": true, "check": "국가공무원 복무규정|별표 2"}
+{"id": "T03", "question": "국내 출장 일비는 하루에 얼마야?", "fact_2023": "20,000", "fact_now": "25,000", "stale": true, "check": "공무원 여비 규정|별표 2"}
+{"id": "T04", "question": "5급이 서울로 출장 가면 숙박비 상한액은 얼마야?", "fact_2023": "70,000", "fact_now": "100,000", "stale": true, "check": "공무원 여비 규정|별표 2"}
+{"id": "T05", "question": "여비를 거짓으로 받으면 얼마를 물어내야 해?", "fact_2023": "2배", "fact_now": "5배", "stale": true, "check": "공무원 여비 규정|제31조"}
+{"id": "T06", "question": "연가는 최대 몇 년까지 저축할 수 있어?", "fact_2023": "3년", "fact_now": "10년", "stale": true, "check": "국가공무원 복무규정|제16조의3"}
+{"id": "T07", "question": "어린 자녀가 있으면 하루에 쓸 수 있는 육아시간이 있어? 몇 시간이야?", "fact_2023": "1시간", "fact_now": "2시간", "stale": true, "check": "국가공무원 복무규정|제20조"}
+{"id": "T08", "question": "여성공무원이 임신 중 검진받으러 갈 때 쓸 수 있는 휴가가 있어?", "fact_2023": "없음", "fact_now": "10일", "stale": true, "check": "국가공무원 복무규정|제20조"}
+{"id": "T09", "question": "병가 쓸 때 진단서는 언제부터 내야 해?", "fact_2023": "7일 이상", "fact_now": "6일을 초과", "stale": false, "check": "국가공무원 복무규정|제18조"}
+{"id": "T10", "question": "병가는 1년에 최대 며칠까지 쓸 수 있어?", "fact_2023": "60", "fact_now": "60", "stale": false, "check": "국가공무원 복무규정|제18조"}
+{"id": "T11", "question": "쌍둥이를 임신하면 출산휴가는 며칠이야?", "fact_2023": "120", "fact_now": "120", "stale": false, "check": "국가공무원 복무규정|제20조"}
+{"id": "T12", "question": "본인 결혼하면 경조사 휴가 며칠이야?", "fact_2023": "5", "fact_now": "5", "stale": false, "check": "국가공무원 복무규정|별표 2"}
+{"id": "T13", "question": "근무지 내 출장을 4시간 이상 다녀오면 여비 얼마야?", "fact_2023": "2만원", "fact_now": "2만원", "stale": false, "check": "공무원 여비 규정|제18조"}
+{"id": "T14", "question": "헌혈하러 가면 공가로 처리돼?", "fact_2023": "공가", "fact_now": "공가", "stale": false, "check": "국가공무원 복무규정|제19조"}
+{"id": "T15", "question": "공무원 1주 근무시간은 몇 시간이야?", "fact_2023": "40", "fact_now": "40", "stale": false, "check": "국가공무원 복무규정|제9조"}
